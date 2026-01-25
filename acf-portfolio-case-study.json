@@ -63,7 +63,7 @@
                 "name": "snapshot_enabled",
                 "aria-label": "",
                 "type": "true_false",
-                "instructions": "Toggle to show/hide the project metadata section",
+                "instructions": "Toggle to show/hide the project metadata section on frontend",
                 "required": 0,
                 "conditional_logic": 0,
                 "wrapper": {
@@ -85,15 +85,7 @@
                 "type": "text",
                 "instructions": "",
                 "required": 0,
-                "conditional_logic": [
-                    [
-                        {
-                            "field": "field_snapshot_enabled",
-                            "operator": "==",
-                            "value": "1"
-                        }
-                    ]
-                ],
+                "conditional_logic": 0,
                 "wrapper": {
                     "width": "50",
                     "class": "",
@@ -111,15 +103,7 @@
                 "type": "text",
                 "instructions": "",
                 "required": 0,
-                "conditional_logic": [
-                    [
-                        {
-                            "field": "field_snapshot_enabled",
-                            "operator": "==",
-                            "value": "1"
-                        }
-                    ]
-                ],
+                "conditional_logic": 0,
                 "wrapper": {
                     "width": "50",
                     "class": "",
@@ -137,15 +121,7 @@
                 "type": "text",
                 "instructions": "",
                 "required": 0,
-                "conditional_logic": [
-                    [
-                        {
-                            "field": "field_snapshot_enabled",
-                            "operator": "==",
-                            "value": "1"
-                        }
-                    ]
-                ],
+                "conditional_logic": 0,
                 "wrapper": {
                     "width": "50",
                     "class": "",
@@ -163,15 +139,7 @@
                 "type": "text",
                 "instructions": "",
                 "required": 0,
-                "conditional_logic": [
-                    [
-                        {
-                            "field": "field_snapshot_enabled",
-                            "operator": "==",
-                            "value": "1"
-                        }
-                    ]
-                ],
+                "conditional_logic": 0,
                 "wrapper": {
                     "width": "50",
                     "class": "",
@@ -189,15 +157,7 @@
                 "type": "text",
                 "instructions": "",
                 "required": 0,
-                "conditional_logic": [
-                    [
-                        {
-                            "field": "field_snapshot_enabled",
-                            "operator": "==",
-                            "value": "1"
-                        }
-                    ]
-                ],
+                "conditional_logic": 0,
                 "wrapper": {
                     "width": "50",
                     "class": "",
@@ -215,15 +175,7 @@
                 "type": "text",
                 "instructions": "",
                 "required": 0,
-                "conditional_logic": [
-                    [
-                        {
-                            "field": "field_snapshot_enabled",
-                            "operator": "==",
-                            "value": "1"
-                        }
-                    ]
-                ],
+                "conditional_logic": 0,
                 "wrapper": {
                     "width": "50",
                     "class": "",
@@ -257,7 +209,7 @@
                 "name": "opening_enabled",
                 "aria-label": "",
                 "type": "true_false",
-                "instructions": "Toggle to show/hide the opening statement section",
+                "instructions": "Toggle to show/hide the opening statement section on frontend",
                 "required": 0,
                 "conditional_logic": 0,
                 "wrapper": {
@@ -279,15 +231,7 @@
                 "type": "textarea",
                 "instructions": "A decorative accent quote that appears prominently. Will be displayed with quotation styling.",
                 "required": 0,
-                "conditional_logic": [
-                    [
-                        {
-                            "field": "field_opening_enabled",
-                            "operator": "==",
-                            "value": "1"
-                        }
-                    ]
-                ],
+                "conditional_logic": 0,
                 "wrapper": {
                     "width": "",
                     "class": "",
@@ -404,7 +348,7 @@
                 "name": "approach_enabled",
                 "aria-label": "",
                 "type": "true_false",
-                "instructions": "Toggle to show/hide the strategic approach section",
+                "instructions": "Toggle to show/hide the strategic approach section on frontend",
                 "required": 0,
                 "conditional_logic": 0,
                 "wrapper": {
@@ -426,15 +370,7 @@
                 "type": "text",
                 "instructions": "",
                 "required": 0,
-                "conditional_logic": [
-                    [
-                        {
-                            "field": "field_approach_enabled",
-                            "operator": "==",
-                            "value": "1"
-                        }
-                    ]
-                ],
+                "conditional_logic": 0,
                 "wrapper": {
                     "width": "",
                     "class": "",
@@ -452,15 +388,7 @@
                 "type": "textarea",
                 "instructions": "Brief description of your strategic approach.",
                 "required": 0,
-                "conditional_logic": [
-                    [
-                        {
-                            "field": "field_approach_enabled",
-                            "operator": "==",
-                            "value": "1"
-                        }
-                    ]
-                ],
+                "conditional_logic": 0,
                 "wrapper": {
                     "width": "",
                     "class": "",
@@ -480,15 +408,7 @@
                 "type": "repeater",
                 "instructions": "Add the guiding principles for your strategic approach.",
                 "required": 0,
-                "conditional_logic": [
-                    [
-                        {
-                            "field": "field_approach_enabled",
-                            "operator": "==",
-                            "value": "1"
-                        }
-                    ]
-                ],
+                "conditional_logic": 0,
                 "wrapper": {
                     "width": "",
                     "class": "",
@@ -576,7 +496,7 @@
                 },
                 "layout": "block",
                 "pagination": 0,
-                "min": 1,
+                "min": 0,
                 "max": 0,
                 "collapsed": "field_journey_title",
                 "button_label": "Add Journey Block",
@@ -693,7 +613,7 @@
                 "name": "quotation_enabled",
                 "aria-label": "",
                 "type": "true_false",
-                "instructions": "Toggle to show/hide the featured quotation section",
+                "instructions": "Toggle to show/hide the featured quotation section on frontend",
                 "required": 0,
                 "conditional_logic": 0,
                 "wrapper": {
@@ -715,15 +635,7 @@
                 "type": "image",
                 "instructions": "Full-bleed background image for the quotation section.",
                 "required": 0,
-                "conditional_logic": [
-                    [
-                        {
-                            "field": "field_quotation_enabled",
-                            "operator": "==",
-                            "value": "1"
-                        }
-                    ]
-                ],
+                "conditional_logic": 0,
                 "wrapper": {
                     "width": "",
                     "class": "",
@@ -748,15 +660,7 @@
                 "type": "textarea",
                 "instructions": "The featured quote or statement that will overlay the background image.",
                 "required": 0,
-                "conditional_logic": [
-                    [
-                        {
-                            "field": "field_quotation_enabled",
-                            "operator": "==",
-                            "value": "1"
-                        }
-                    ]
-                ],
+                "conditional_logic": 0,
                 "wrapper": {
                     "width": "",
                     "class": "",
@@ -792,7 +696,7 @@
                 "name": "outcomes_enabled",
                 "aria-label": "",
                 "type": "true_false",
-                "instructions": "Toggle to show/hide the outcomes section",
+                "instructions": "Toggle to show/hide the outcomes section on frontend",
                 "required": 0,
                 "conditional_logic": 0,
                 "wrapper": {
@@ -814,15 +718,7 @@
                 "type": "textarea",
                 "instructions": "Brief paragraph describing the overall outcomes.",
                 "required": 0,
-                "conditional_logic": [
-                    [
-                        {
-                            "field": "field_outcomes_enabled",
-                            "operator": "==",
-                            "value": "1"
-                        }
-                    ]
-                ],
+                "conditional_logic": 0,
                 "wrapper": {
                     "width": "",
                     "class": "",
@@ -842,15 +738,7 @@
                 "type": "repeater",
                 "instructions": "Add up to 3 key outcome statements displayed as bullet points.",
                 "required": 0,
-                "conditional_logic": [
-                    [
-                        {
-                            "field": "field_outcomes_enabled",
-                            "operator": "==",
-                            "value": "1"
-                        }
-                    ]
-                ],
+                "conditional_logic": 0,
                 "wrapper": {
                     "width": "",
                     "class": "",
@@ -1036,6 +924,6 @@
         "active": true,
         "description": "Portfolio case study fields for event showcase pages",
         "show_in_rest": 0,
-        "modified": 1737820800
+        "modified": 1737907200
     }
 ]

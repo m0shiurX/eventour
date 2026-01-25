@@ -3,311 +3,203 @@
 /**
  * Premium Portfolio Case Study Template
  * Single Portfolio Page with Hero, Journey, Outcomes, and CTA sections
- * Supports ACF fields with Tailwind CDN for responsive design
+ * Pure CSS version - No Tailwind dependency
+ * 
+ * ACF Fields (from acf-portfolio-case-study.json):
+ * - hero_subheading
+ * - snapshot_enabled, snapshot_client, snapshot_type, snapshot_location, snapshot_date, snapshot_guests, snapshot_services
+ * - opening_enabled, opening_quote
+ * - context_title, context_description, context_image
+ * - approach_enabled, approach_title, approach_description, approach_principles (repeater)
+ * - journey_blocks (repeater with label, title, image, description)
+ * - quotation_enabled, quotation_image, quotation_text
+ * - outcomes_enabled, outcomes_paragraph, outcomes_statements (repeater)
+ * - why_worked_reasons (repeater)
+ * - cta_text, cta_button_text, cta_button_link
  */
 
 get_header();
+
 $id = get_the_ID();
 
 // Featured Image
-$image = wp_get_attachment_image_src(get_post_thumbnail_id($id), 'full');
-$image_id = get_post_thumbnail_id($id);
-$alt_text = get_post_meta($image_id, '_wp_attachment_image_alt', true);
-$image_url = (!empty($image) ? $image[0] : '');
+$featured_image = wp_get_attachment_image_src(get_post_thumbnail_id($id), 'full');
+$featured_image_url = $featured_image[0] ?? '';
+$featured_image_alt = get_post_meta(get_post_thumbnail_id($id), '_wp_attachment_image_alt', true) ?: get_the_title();
 
-// ACF Fields - Try new premium fields first, then fallback to old fields
-$hero = get_field('hero_section', $id);
-if (empty($hero)) {
-    // Fallback for old portfolio structure
-    $hero = [
-        'eyebrow_text' => 'CASE STUDY',
-        'subheading' => get_field('subtitle', $id) ?: get_field('event_type', $id) ?: '',
-        'overlay_opacity' => 50
-    ];
-}
+// Hero
+$hero_subheading = get_field('hero_subheading', $id);
 
-$snapshot = get_field('project_snapshot', $id);
-if (empty($snapshot)) {
-    // Fallback to old fields
-    $snapshot = [
-        'client' => get_field('client', $id) ?: '',
-        'event_type' => get_field('event_type', $id) ?: '',
-        'location' => get_field('location', $id) ?: '',
-        'date' => get_field('date', $id) ?: '',
-        'guests' => get_field('guests', $id) ?: '',
-        'services' => get_field('services', $id) ?: ''
-    ];
-}
+// Project Snapshot
+$snapshot_enabled = get_field('snapshot_enabled', $id);
+$snapshot_client = get_field('snapshot_client', $id);
+$snapshot_type = get_field('snapshot_type', $id);
+$snapshot_location = get_field('snapshot_location', $id);
+$snapshot_date = get_field('snapshot_date', $id);
+$snapshot_guests = get_field('snapshot_guests', $id);
+$snapshot_services = get_field('snapshot_services', $id);
 
-$opening = get_field('opening_statement', $id);
-if (empty($opening)) {
-    // Fallback to old description
-    $opening = get_field('description', $id) ?: '';
-}
+// Opening Statement
+$opening_enabled = get_field('opening_enabled', $id);
+$opening_quote = get_field('opening_quote', $id);
 
-$context = get_field('context_section', $id);
-if (empty($context)) {
-    $context = [
-        'title' => 'Context',
-        'eyebrow' => 'The Brief',
-        'paragraphs' => get_field('context', $id) ?: '',
-        'image' => get_post_thumbnail_id($id) ? wp_get_attachment_image_src(get_post_thumbnail_id($id), 'full') : null
-    ];
-}
+// Context & Objective
+$context_title = get_field('context_title', $id) ?: 'Context';
+$context_description = get_field('context_description', $id);
+$context_image = get_field('context_image', $id);
 
-$approach = get_field('strategic_approach', $id);
-if (empty($approach)) {
-    $approach = [
-        'eyebrow' => 'Strategic Approach',
-        'headline' => 'Our Approach',
-        'background_color' => 'subtle-gray',
-        'principles' => []
-    ];
-}
+// Strategic Approach
+$approach_enabled = get_field('approach_enabled', $id);
+$approach_title = get_field('approach_title', $id) ?: 'Strategic Approach';
+$approach_description = get_field('approach_description', $id);
+$approach_principles = get_field('approach_principles', $id);
 
-$journey = get_field('experience_journey', $id);
-if (empty($journey)) {
-    // Fallback for old structure
-    $journey = get_field('journey', $id) ?: [];
-}
+// Experience Journey
+$journey_blocks = get_field('journey_blocks', $id);
 
-$featured = get_field('featured_moment', $id);
-if (empty($featured)) {
-    $featured = [
-        'image' => get_post_thumbnail_id($id) ? wp_get_attachment_image_src(get_post_thumbnail_id($id), 'full') : null,
-        'quote' => get_field('highlight', $id) ?: '',
-        'overlay_opacity' => 50
-    ];
-}
+// Featured Quotation
+$quotation_enabled = get_field('quotation_enabled', $id);
+$quotation_image = get_field('quotation_image', $id);
+$quotation_text = get_field('quotation_text', $id);
 
-$outcomes = get_field('outcomes_impact', $id);
-if (empty($outcomes)) {
-    $outcomes = [
-        'eyebrow' => 'Results',
-        'title' => 'Outcomes & Impact',
-        'items' => (array) get_field('outcomes', $id) ?: []
-    ];
-}
+// Outcomes & Impact
+$outcomes_enabled = get_field('outcomes_enabled', $id);
+$outcomes_paragraph = get_field('outcomes_paragraph', $id);
+$outcomes_statements = get_field('outcomes_statements', $id);
 
-$why = get_field('why_it_worked', $id);
-if (empty($why)) {
-    $why = [
-        'eyebrow' => 'Reflection',
-        'title' => 'Why This Worked',
-        'reasons' => []
-    ];
-}
+// Why It Worked
+$why_worked_reasons = get_field('why_worked_reasons', $id);
 
-$cta = get_field('cta_section', $id);
-if (empty($cta)) {
-    $cta = [
-        'text' => 'Ready to create something extraordinary?',
-        'button_text' => 'Start a conversation',
-        'button_link' => ['url' => '#contact', 'title' => 'Contact Us']
-    ];
-}
+// CTA Section
+$cta_text = get_field('cta_text', $id);
+$cta_button_text = get_field('cta_button_text', $id) ?: 'Start a conversation';
+$cta_button_link = get_field('cta_button_link', $id);
+
 ?>
 
-<?php get_header(); ?>
-
-<style>
-    /* Inline CSS Variables for Premium Portfolio */
-    :root {
-        --off-white: #FAFAF8;
-        --charcoal: #232323;
-        --warm-gray: #6B6B6B;
-        --light-gray: #E8E8E6;
-        --subtle-gray: #F3F3F1;
-    }
-</style>
-
-<div class="premium-portfolio antialiased overflow-x-hidden" style="background-color: var(--off-white); color: var(--charcoal);">
+<div class="premium-portfolio">
 
     <!-- 1️⃣ HERO SECTION -->
     <header class="section-hero">
         <div class="hero-background">
-            <img src="<?php echo esc_url($image_url); ?>" alt="<?php echo esc_attr($alt_text); ?>" loading="lazy">
+            <?php if ($featured_image_url) : ?>
+                <img src="<?php echo esc_url($featured_image_url); ?>"
+                    alt="<?php echo esc_attr($featured_image_alt); ?>">
+            <?php endif; ?>
+            <div class="hero-overlay"></div>
         </div>
-        <div class="hero-overlay" style="<?php echo isset($hero['overlay_opacity']) ? 'opacity: ' . ($hero['overlay_opacity'] / 100) . ';' : ''; ?>"></div>
 
-        <div class="container hero-content">
-            <div class="reveal active">
-                <?php if (!empty($hero['eyebrow_text'])): ?>
-                    <p class="hero-eyebrow"><?php echo esc_html($hero['eyebrow_text']); ?></p>
-                    <div class="accent-line" style="background-color: rgba(255,255,255,0.4); margin-bottom: 1.5rem;"></div>
-                <?php endif; ?>
-
-                <h1 class="hero-headline"><?php echo esc_html(get_the_title($id)); ?></h1>
-
-                <?php if (!empty($hero['subheading'])): ?>
-                    <p class="hero-subheading"><?php echo esc_html($hero['subheading']); ?></p>
-                <?php endif; ?>
-            </div>
+        <div class="container hero-content reveal active">
+            <p class="hero-eyebrow">Case Study</p>
+            <h1 class="hero-title"><?php echo esc_html(get_the_title()); ?></h1>
+            <?php if ($hero_subheading) : ?>
+                <p class="hero-subtitle"><?php echo esc_html($hero_subheading); ?></p>
+            <?php endif; ?>
         </div>
 
         <div class="scroll-indicator">
-            <div class="scroll-line"></div>
-            <span class="text-xs tracking-ultra-wide uppercase">Scroll</span>
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+            </svg>
         </div>
     </header>
 
     <!-- 2️⃣ PROJECT SNAPSHOT -->
-    <?php if (!empty($snapshot)): ?>
-        <section class="section-snapshot">
-            <div class="container mx-auto px-8 md:px-16 lg:px-24">
-                <div class="snapshot-grid">
-                    <?php
-                    $snapshot_items = [
-                        'Client' => $snapshot['client'] ?? '',
-                        'Type' => $snapshot['event_type'] ?? '',
-                        'Location' => $snapshot['location'] ?? '',
-                        'Date' => $snapshot['date'] ?? '',
-                        'Guests' => $snapshot['guests'] ?? '',
-                        'Services' => $snapshot['services'] ?? '',
-                    ];
-
-                    $delay = 1;
-                    foreach ($snapshot_items as $label => $value):
-                        if (!empty($value)):
-                    ?>
-                            <div class="snapshot-item reveal reveal-delay-<?php echo min($delay, 6); ?>">
-                                <p class="snapshot-label"><?php echo esc_html($label); ?></p>
-                                <p class="snapshot-value"><?php echo esc_html($value); ?></p>
-                            </div>
-                    <?php
-                            $delay++;
-                        endif;
-                    endforeach;
-                    ?>
+    <?php if ($snapshot_enabled) :
+        $snapshot_items = [
+            'Client' => $snapshot_client,
+            'Type' => $snapshot_type,
+            'Location' => $snapshot_location,
+            'Date' => $snapshot_date,
+            'Guests' => $snapshot_guests,
+            'Services' => $snapshot_services,
+        ];
+        $has_snapshot_data = array_filter($snapshot_items);
+        if ($has_snapshot_data) :
+    ?>
+            <section class="section-snapshot">
+                <div class="container">
+                    <div class="snapshot-grid">
+                        <?php foreach ($snapshot_items as $label => $value) :
+                            if (!empty($value)) :
+                        ?>
+                                <div class="snapshot-item reveal">
+                                    <span class="snapshot-label"><?php echo esc_html($label); ?></span>
+                                    <span class="snapshot-value"><?php echo esc_html($value); ?></span>
+                                </div>
+                        <?php
+                            endif;
+                        endforeach;
+                        ?>
+                    </div>
                 </div>
-            </div>
-        </section>
-    <?php endif; ?>
+            </section>
+    <?php
+        endif;
+    endif;
+    ?>
 
     <!-- 3️⃣ OPENING STATEMENT -->
-    <?php if (!empty($opening)): ?>
+    <?php if ($opening_enabled && $opening_quote) : ?>
         <section class="section-opening">
-            <div class="container mx-auto px-8 md:px-16 lg:px-24">
-                <div class="opening-container reveal">
-                    <div class="accent-line mb-10" style="background-color: var(--charcoal);"></div>
-                    <p class="opening-statement"><?php echo esc_html($opening); ?></p>
-                </div>
+            <div class="container opening-container">
+                <p class="opening-quote reveal">
+                    "<?php echo esc_html($opening_quote); ?>"
+                </p>
             </div>
         </section>
     <?php endif; ?>
 
     <!-- 4️⃣ CONTEXT & OBJECTIVE -->
-    <?php if (!empty($context)): ?>
-        <section class="section-context">
-            <div class="container mx-auto px-8 md:px-16 lg:px-24">
-                <div class="context-grid">
-                    <div class="context-content reveal">
-                        <?php if (!empty($context['eyebrow'])): ?>
-                            <p class="eyebrow-text mb-4"><?php echo esc_html($context['eyebrow']); ?></p>
-                        <?php endif; ?>
-
-                        <h2><?php echo esc_html($context['title'] ?? 'Context'); ?></h2>
-
-                        <?php if (!empty($context['paragraphs'])): ?>
-                            <div class="mt-6">
-                                <?php
-                                $paragraphs = explode("\n\n", $context['paragraphs']);
-                                foreach ($paragraphs as $para):
-                                    if (!empty(trim($para))):
-                                        echo '<p class="context-paragraph">' . wp_kses_post(nl2br($para)) . '</p>';
-                                    endif;
-                                endforeach;
-                                ?>
-                            </div>
-                        <?php endif; ?>
-                    </div>
-
-                    <?php if (!empty($context['image'])): ?>
-                        <div class="context-image-wrap reveal reveal-delay-1">
-                            <img src="<?php echo esc_url($context['image']['url']); ?>" alt="<?php echo esc_attr($context['image']['alt']); ?>" loading="lazy" class="img-hover">
+    <section class="section-context">
+        <div class="container">
+            <div class="context-grid">
+                <div class="context-content reveal">
+                    <h2 class="context-title"><?php echo esc_html($context_title); ?></h2>
+                    <?php if ($context_description) : ?>
+                        <div class="context-description">
+                            <?php echo wp_kses_post($context_description); ?>
                         </div>
                     <?php endif; ?>
                 </div>
+                <?php if ($context_image && !empty($context_image['url'])) : ?>
+                    <div class="context-image-wrap reveal">
+                        <img src="<?php echo esc_url($context_image['url']); ?>"
+                            alt="<?php echo esc_attr($context_image['alt'] ?: $context_title); ?>">
+                    </div>
+                <?php endif; ?>
             </div>
-        </section>
-    <?php endif; ?>
-
-    <!-- 4️⃣.5️⃣ PORTFOLIO GALLERY AS EXPERIENCE JOURNEY (Legacy Portfolio Items from "Portfolio Events Extra" ACF Group) -->
-    <?php
-    // Load from legacy ACF field: portfolio_single_gallery (from "Portfolio Events Extra" group)
-    // Display as alternating journey blocks matching the Experience Journey design pattern
-    if (have_rows('portfolio_single_gallery', $id)):
-    ?>
-        <section class="section-gallery-journey">
-            <div class="container mx-auto px-8 md:px-16 lg:px-24">
-                <div class="gallery-journey-blocks">
-                    <?php
-                    $gallery_index = 0;
-                    while (have_rows('portfolio_single_gallery', $id)) : the_row();
-                        $is_template = get_sub_field('is_template');
-                        $img = get_sub_field('image');
-                        $image_link = (!empty($img) ? $img['url'] : '');
-                        $image_alt = (!empty($img) ? $img['alt'] : '');
-                        $title = get_sub_field('title');
-                        $description = get_sub_field('description', false, false);
-
-                        // Alternate layout: even indices left image, odd indices right image
-                        $is_reverse = ($gallery_index % 2 === 1);
-                    ?>
-                        <div class="gallery-journey-block <?php echo $is_reverse ? 'reverse' : ''; ?>">
-                            <!-- Image -->
-                            <?php if (!empty($image_link) && $is_template !== 'youtube'): ?>
-                                <div class="gallery-journey-image reveal">
-                                    <img src="<?php echo esc_url($image_link); ?>" alt="<?php echo esc_attr($image_alt); ?>" loading="lazy" class="img-hover">
-                                </div>
-                            <?php endif; ?>
-
-                            <!-- Content -->
-                            <div class="gallery-journey-content reveal reveal-delay-1">
-                                <?php if (!empty($title)): ?>
-                                    <h3 class="gallery-journey-title"><?php echo esc_html($title); ?></h3>
-                                <?php endif; ?>
-
-                                <?php if (!empty($description)): ?>
-                                    <div class="gallery-journey-description">
-                                        <?php echo wp_kses_post($description); ?>
-                                    </div>
-                                <?php endif; ?>
-                            </div>
-                        </div>
-                    <?php
-                        $gallery_index++;
-                    endwhile;
-                    ?>
-                </div>
-            </div>
-        </section>
-    <?php endif; ?>
+        </div>
+    </section>
 
     <!-- 5️⃣ STRATEGIC APPROACH -->
-    <?php if (!empty($approach)): ?>
-        <section class="section-approach <?php echo 'bg-' . ($approach['background_color'] ?? 'subtle'); ?>">
-            <div class="container mx-auto px-8 md:px-16 lg:px-24">
+    <?php if ($approach_enabled) : ?>
+        <section class="section-approach">
+            <div class="container">
                 <div class="approach-header reveal">
-                    <?php if (!empty($approach['eyebrow'])): ?>
-                        <p class="eyebrow-text mb-4"><?php echo esc_html($approach['eyebrow']); ?></p>
+                    <span class="approach-eyebrow">Strategic Approach</span>
+                    <?php if ($approach_description) : ?>
+                        <h2 class="approach-title"><?php echo esc_html($approach_description); ?></h2>
                     <?php endif; ?>
-                    <h2 class="approach-headline"><?php echo esc_html($approach['headline'] ?? 'Strategic Approach'); ?></h2>
                 </div>
 
-                <?php if (!empty($approach['principles'])): ?>
-                    <div class="principles-grid">
+                <?php if ($approach_principles && is_array($approach_principles) && count($approach_principles) > 0) : ?>
+                    <div class="principles-grid reveal">
                         <?php
-                        $delay = 1;
-                        foreach ($approach['principles'] as $principle):
+                        $principle_num = 1;
+                        foreach ($approach_principles as $principle) :
                         ?>
-                            <div class="principle-item reveal reveal-delay-<?php echo min($delay, 6); ?>">
-                                <p class="principle-number"><?php echo esc_html($principle['number']); ?></p>
-                                <h3 class="principle-title"><?php echo esc_html($principle['title']); ?></h3>
-                                <p class="principle-description"><?php echo esc_html($principle['description']); ?></p>
+                            <div class="principle-item">
+                                <p class="principle-number"><?php echo str_pad($principle_num, 2, '0', STR_PAD_LEFT); ?></p>
+                                <?php if (!empty($principle['title'])) : ?>
+                                    <h3 class="principle-title"><?php echo esc_html($principle['title']); ?></h3>
+                                <?php endif; ?>
+                                <?php if (!empty($principle['description'])) : ?>
+                                    <p class="principle-description"><?php echo esc_html($principle['description']); ?></p>
+                                <?php endif; ?>
                             </div>
                         <?php
-                            $delay++;
+                            $principle_num++;
                         endforeach;
                         ?>
                     </div>
@@ -317,41 +209,37 @@ if (empty($cta)) {
     <?php endif; ?>
 
     <!-- 6️⃣ EXPERIENCE JOURNEY -->
-    <?php if (!empty($journey) && is_array($journey)): ?>
+    <?php if ($journey_blocks && is_array($journey_blocks)) : ?>
         <section class="section-journey">
-            <div class="container mx-auto px-8 md:px-16 lg:px-24">
+            <div class="container">
                 <div class="journey-blocks">
                     <?php
                     $block_index = 0;
-                    foreach ($journey as $block):
-                        $is_reverse = ($block['image_position'] === 'right') || ($block_index % 2 === 1);
+                    foreach ($journey_blocks as $block) :
+                        $is_reverse = ($block_index % 2 !== 0);
+                        $block_image = $block['image'] ?? null;
+                        $block_title = $block['title'] ?? '';
+                        $block_label = $block['label'] ?? '';
+                        $block_description = $block['description'] ?? '';
                     ?>
-                        <div class="journey-block <?php echo $is_reverse ? 'reverse' : ''; ?>">
-                            <!-- Image -->
-                            <?php if (!empty($block['image'])): ?>
-                                <div class="journey-image-wrap reveal">
-                                    <img src="<?php echo esc_url($block['image']['url']); ?>" alt="<?php echo esc_attr($block['image']['alt']); ?>" loading="lazy" class="img-hover">
-                                </div>
-                            <?php endif; ?>
-
-                            <!-- Content -->
-                            <div class="journey-content reveal reveal-delay-1">
-                                <?php if (!empty($block['timing_label'])): ?>
-                                    <span class="journey-timing"><?php echo esc_html($block['timing_label']); ?></span>
+                        <div class="journey-block<?php echo $is_reverse ? ' reverse' : ''; ?>">
+                            <div class="journey-image-wrap reveal">
+                                <?php if ($block_image) : ?>
+                                    <img src="<?php echo esc_url($block_image['url']); ?>"
+                                        alt="<?php echo esc_attr($block_image['alt'] ?: $block_title); ?>"
+                                        class="journey-image">
                                 <?php endif; ?>
-
-                                <h3><?php echo esc_html($block['title']); ?></h3>
-
-                                <?php if (!empty($block['paragraphs'])): ?>
-                                    <div class="journey-text">
-                                        <?php
-                                        $paragraphs = explode("\n\n", $block['paragraphs']);
-                                        foreach ($paragraphs as $para):
-                                            if (!empty(trim($para))):
-                                                echo '<p class="journey-paragraph">' . wp_kses_post(nl2br($para)) . '</p>';
-                                            endif;
-                                        endforeach;
-                                        ?>
+                            </div>
+                            <div class="journey-content reveal">
+                                <?php if ($block_label) : ?>
+                                    <span class="journey-label"><?php echo esc_html($block_label); ?></span>
+                                <?php endif; ?>
+                                <?php if ($block_title) : ?>
+                                    <h3 class="journey-title"><?php echo esc_html($block_title); ?></h3>
+                                <?php endif; ?>
+                                <?php if ($block_description) : ?>
+                                    <div class="journey-description">
+                                        <?php echo wp_kses_post($block_description); ?>
                                     </div>
                                 <?php endif; ?>
                             </div>
@@ -365,45 +253,54 @@ if (empty($cta)) {
         </section>
     <?php endif; ?>
 
-    <!-- 7️⃣ FEATURED MOMENT -->
-    <?php if (!empty($featured)): ?>
-        <section class="section-featured">
-            <div class="featured-background">
-                <img src="<?php echo esc_url($featured['image']['url']); ?>" alt="<?php echo esc_attr($featured['image']['alt']); ?>" loading="lazy">
+    <!-- 7️⃣ FEATURED QUOTATION -->
+    <?php if ($quotation_enabled && ($quotation_text || $quotation_image)) : ?>
+        <section class="section-quotation">
+            <div class="quotation-background">
+                <?php if ($quotation_image) : ?>
+                    <img src="<?php echo esc_url($quotation_image['url']); ?>"
+                        alt="<?php echo esc_attr($quotation_image['alt'] ?: 'Featured moment'); ?>">
+                <?php elseif ($featured_image_url) : ?>
+                    <img src="<?php echo esc_url($featured_image_url); ?>"
+                        alt="<?php echo esc_attr($featured_image_alt); ?>">
+                <?php endif; ?>
+                <div class="quotation-overlay"></div>
             </div>
-            <div class="featured-overlay" style="<?php echo isset($featured['overlay_opacity']) ? 'opacity: ' . ($featured['overlay_opacity'] / 100) . ';' : ''; ?>"></div>
-
-            <div class="featured-content reveal">
-                <div class="featured-accent" style="background-color: rgba(255,255,255,0.4);"></div>
-                <p class="featured-quote"><?php echo esc_html($featured['quote']); ?></p>
-            </div>
+            <?php if ($quotation_text) : ?>
+                <div class="quotation-content reveal">
+                    <p class="quotation-text">
+                        "<?php echo esc_html($quotation_text); ?>"
+                    </p>
+                </div>
+            <?php endif; ?>
         </section>
     <?php endif; ?>
 
     <!-- 8️⃣ OUTCOMES & IMPACT -->
-    <?php if (!empty($outcomes)): ?>
+    <?php if ($outcomes_enabled && ($outcomes_paragraph || $outcomes_statements)) : ?>
         <section class="section-outcomes">
-            <div class="container mx-auto px-8 md:px-16 lg:px-24">
-                <div class="outcomes-header reveal">
-                    <?php if (!empty($outcomes['eyebrow'])): ?>
-                        <p class="eyebrow-text mb-4"><?php echo esc_html($outcomes['eyebrow']); ?></p>
-                    <?php endif; ?>
-                    <h2 class="outcomes-title"><?php echo esc_html($outcomes['title']); ?></h2>
-                </div>
+            <div class="container outcomes-container reveal">
+                <h2 class="outcomes-title">Outcomes & Impact</h2>
 
-                <?php if (!empty($outcomes['items'])): ?>
+                <?php if ($outcomes_paragraph) : ?>
+                    <p class="outcomes-paragraph"><?php echo esc_html($outcomes_paragraph); ?></p>
+                <?php endif; ?>
+
+                <?php if ($outcomes_statements && is_array($outcomes_statements)) : ?>
                     <div class="outcomes-grid">
                         <?php
-                        $delay = 1;
-                        foreach ($outcomes['items'] as $item):
+                        $outcome_num = 1;
+                        foreach ($outcomes_statements as $outcome) :
+                            $statement = $outcome['statement'] ?? '';
+                            if ($statement) :
                         ?>
-                            <div class="outcome-item reveal reveal-delay-<?php echo min($delay, 6); ?>">
-                                <div class="outcome-divider"></div>
-                                <p class="outcome-number"><?php echo esc_html($item['number']); ?></p>
-                                <p class="outcome-text"><?php echo esc_html($item['text']); ?></p>
-                            </div>
+                                <div class="outcome-item">
+                                    <p class="outcome-number"><?php echo str_pad($outcome_num, 2, '0', STR_PAD_LEFT); ?></p>
+                                    <p class="outcome-statement"><?php echo esc_html($statement); ?></p>
+                                </div>
                         <?php
-                            $delay++;
+                                $outcome_num++;
+                            endif;
                         endforeach;
                         ?>
                     </div>
@@ -413,90 +310,41 @@ if (empty($cta)) {
     <?php endif; ?>
 
     <!-- 9️⃣ WHY IT WORKED -->
-    <?php if (!empty($why)): ?>
-        <section class="section-why">
-            <div class="container mx-auto px-8 md:px-16 lg:px-24">
-                <div class="why-header reveal">
-                    <?php if (!empty($why['eyebrow'])): ?>
-                        <p class="eyebrow-text mb-4"><?php echo esc_html($why['eyebrow']); ?></p>
-                    <?php endif; ?>
-                    <h2 class="why-title"><?php echo esc_html($why['title']); ?></h2>
-                </div>
-
-                <?php if (!empty($why['reasons'])): ?>
-                    <ul class="reasons-list reveal reveal-delay-1">
-                        <?php foreach ($why['reasons'] as $reason): ?>
+    <?php if ($why_worked_reasons && is_array($why_worked_reasons)) : ?>
+        <section class="section-why-worked">
+            <div class="container why-worked-container">
+                <h2 class="why-worked-title">Why This Worked</h2>
+                <ul class="reasons-list reveal">
+                    <?php foreach ($why_worked_reasons as $reason_item) :
+                        $reason = $reason_item['reason'] ?? '';
+                        if ($reason) :
+                    ?>
                             <li class="reason-item">
-                                <span class="reason-marker"></span>
-                                <span class="reason-text"><?php echo esc_html($reason['text']); ?></span>
+                                <span class="reason-check">✓</span>
+                                <span class="reason-text"><?php echo esc_html($reason); ?></span>
                             </li>
-                        <?php endforeach; ?>
-                    </ul>
-                <?php endif; ?>
+                    <?php
+                        endif;
+                    endforeach;
+                    ?>
+                </ul>
             </div>
         </section>
     <?php endif; ?>
 
     <!-- 🔟 FINAL CTA -->
-    <?php if (!empty($cta)): ?>
-        <section class="section-cta">
-            <div class="container mx-auto px-8 md:px-16 lg:px-24 reveal">
-                <div class="cta-accent" style="background-color: var(--charcoal);"></div>
+    <footer class="section-cta">
+        <div class="container reveal">
+            <?php if ($cta_text) : ?>
+                <p class="cta-text"><?php echo esc_html($cta_text); ?></p>
+            <?php endif; ?>
 
-                <?php if (!empty($cta['text'])): ?>
-                    <p class="cta-text"><?php echo esc_html($cta['text']); ?></p>
-                <?php endif; ?>
-
-                <?php if (!empty($cta['button_link'])): ?>
-                    <a href="<?php echo esc_url($cta['button_link']['url']); ?>"
-                        class="cta-button"
-                        <?php echo !empty($cta['button_link']['target']) ? 'target="' . esc_attr($cta['button_link']['target']) . '"' : ''; ?>>
-                        <?php echo esc_html($cta['button_text'] ?? 'Start a conversation'); ?>
-                    </a>
-                <?php endif; ?>
-            </div>
-        </section>
-    <?php endif; ?>
-
-    <!-- Related Projects (Optional Legacy Section) -->
-    <?php
-    $related_query = new WP_Query(array(
-        'post_type' => 'portfolio_events',
-        'posts_per_page' => 2,
-        'post__not_in' => array($id),
-    ));
-
-    if ($related_query->have_posts()):
-    ?>
-        <section class="section-related py-32 md:py-44 bg-subtle-gray">
-            <div class="container mx-auto px-8 md:px-16 lg:px-24">
-                <h2 class="text-3xl md:text-4xl font-serif mb-12 reveal">Relevant Projects</h2>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <?php
-                    $delay = 1;
-                    while ($related_query->have_posts()):
-                        $related_query->the_post();
-                        $rel_id = get_the_ID();
-                        $rel_image = wp_get_attachment_image_src(get_post_thumbnail_id($rel_id), 'large');
-                        $rel_image_url = !empty($rel_image) ? $rel_image[0] : '';
-                        $rel_alt = get_post_meta(get_post_thumbnail_id($rel_id), '_wp_attachment_image_alt', true);
-                    ?>
-                        <a href="<?php echo esc_url(get_permalink($rel_id)); ?>" class="related-item reveal reveal-delay-<?php echo min($delay, 6); ?>">
-                            <div class="relative overflow-hidden h-80 mb-4">
-                                <img src="<?php echo esc_url($rel_image_url); ?>" alt="<?php echo esc_attr($rel_alt); ?>" class="w-full h-full object-cover img-hover">
-                            </div>
-                            <h3 class="text-xl font-serif"><?php echo esc_html(get_the_title($rel_id)); ?></h3>
-                        </a>
-                    <?php
-                        $delay++;
-                    endwhile;
-                    wp_reset_postdata();
-                    ?>
-                </div>
-            </div>
-        </section>
-    <?php endif; ?>
+            <?php $button_url = !empty($cta_button_link) ? $cta_button_link : '#contact'; ?>
+            <a href="<?php echo esc_url($button_url); ?>" class="cta-button">
+                <?php echo esc_html($cta_button_text); ?>
+            </a>
+        </div>
+    </footer>
 
 </div><!-- end premium-portfolio -->
 

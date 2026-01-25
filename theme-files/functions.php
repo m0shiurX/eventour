@@ -24,11 +24,9 @@ function hello_elementor_child_enqueue_scripts()
     wp_register_style('scroll-popup', get_stylesheet_directory_uri() . '/assets/css/scroll-popup.css', array(), '1.0.0');
     wp_enqueue_style('scroll-popup');
 
-    // Portfolio Events single page styles
+    // Portfolio Events single page styles (Pure CSS - no Tailwind)
     if (is_single() && 'portfolio_events' == get_post_type()) {
-        wp_enqueue_style('premium-portfolio-styles', get_stylesheet_directory_uri() . '/assets/css/premium-portfolio-styles.css', array(), '1.0.0');
-        // Tailwind CDN for portfolio pages
-        wp_enqueue_script('tailwind-cdn', 'https://cdn.tailwindcss.com', array(), '3.3.0', false);
+        wp_enqueue_style('premium-portfolio-styles', get_stylesheet_directory_uri() . '/assets/css/premium-portfolio-styles.css', array(), '2.0.0');
     }
 
     // Inspiration page styles
@@ -38,6 +36,17 @@ function hello_elementor_child_enqueue_scripts()
 }
 add_action('wp_enqueue_scripts', 'hello_elementor_child_enqueue_scripts', 20);
 
+/**
+ * Add premium-portfolio body class for portfolio event single pages
+ */
+function add_premium_portfolio_body_class($classes)
+{
+    if (is_single() && 'portfolio_events' == get_post_type()) {
+        $classes[] = 'premium-portfolio';
+    }
+    return $classes;
+}
+add_filter('body_class', 'add_premium_portfolio_body_class');
 
 
 function wwt_custom_scripts()
