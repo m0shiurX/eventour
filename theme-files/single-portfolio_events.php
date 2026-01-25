@@ -343,7 +343,7 @@ $cta_button_link = get_field('cta_button_link', $id);
                         if ($reason) :
                     ?>
                             <li class="reason-item">
-                                <span class="reason-marker"></span>
+                                <span class="reason-marker">✓</span>
                                 <span class="reason-text"><?php echo esc_html($reason); ?></span>
                             </li>
                     <?php
