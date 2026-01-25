@@ -1,0 +1,1041 @@
+[
+    {
+        "key": "group_68158a0b12345",
+        "title": "Portfolio Case Study",
+        "fields": [
+            {
+                "key": "field_hero_section_tab",
+                "label": "Hero Section",
+                "name": "",
+                "aria-label": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0,
+                "selected": 0
+            },
+            {
+                "key": "field_hero_subheading",
+                "label": "Sub-heading",
+                "name": "hero_subheading",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Appears below the main heading. E.g., \"A DHL Incentive Experience in Málaga\"",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "e.g., A DHL Incentive Experience in Málaga"
+            },
+            {
+                "key": "field_project_snapshot_tab",
+                "label": "Project Snapshot",
+                "name": "",
+                "aria-label": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0,
+                "selected": 0
+            },
+            {
+                "key": "field_snapshot_enabled",
+                "label": "Show Project Snapshot",
+                "name": "snapshot_enabled",
+                "aria-label": "",
+                "type": "true_false",
+                "instructions": "Toggle to show/hide the project metadata section",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "message": "",
+                "default_value": 1,
+                "ui": 1,
+                "ui_on_text": "Show",
+                "ui_off_text": "Hide"
+            },
+            {
+                "key": "field_snapshot_client",
+                "label": "Client",
+                "name": "snapshot_client",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_snapshot_enabled",
+                            "operator": "==",
+                            "value": "1"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "e.g., DHL"
+            },
+            {
+                "key": "field_snapshot_type",
+                "label": "Event Type",
+                "name": "snapshot_type",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_snapshot_enabled",
+                            "operator": "==",
+                            "value": "1"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "e.g., Incentive & Leadership"
+            },
+            {
+                "key": "field_snapshot_location",
+                "label": "Location",
+                "name": "snapshot_location",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_snapshot_enabled",
+                            "operator": "==",
+                            "value": "1"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "e.g., Málaga, Spain"
+            },
+            {
+                "key": "field_snapshot_date",
+                "label": "Date",
+                "name": "snapshot_date",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_snapshot_enabled",
+                            "operator": "==",
+                            "value": "1"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "e.g., December 2025"
+            },
+            {
+                "key": "field_snapshot_guests",
+                "label": "Number of Guests",
+                "name": "snapshot_guests",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_snapshot_enabled",
+                            "operator": "==",
+                            "value": "1"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "e.g., 50"
+            },
+            {
+                "key": "field_snapshot_services",
+                "label": "Services",
+                "name": "snapshot_services",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_snapshot_enabled",
+                            "operator": "==",
+                            "value": "1"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "e.g., Venue, Program, Event Mgmt"
+            },
+            {
+                "key": "field_opening_statement_tab",
+                "label": "Opening Statement",
+                "name": "",
+                "aria-label": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0,
+                "selected": 0
+            },
+            {
+                "key": "field_opening_enabled",
+                "label": "Show Opening Statement",
+                "name": "opening_enabled",
+                "aria-label": "",
+                "type": "true_false",
+                "instructions": "Toggle to show/hide the opening statement section",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "message": "",
+                "default_value": 1,
+                "ui": 1,
+                "ui_on_text": "Show",
+                "ui_off_text": "Hide"
+            },
+            {
+                "key": "field_opening_quote",
+                "label": "Opening Quote",
+                "name": "opening_quote",
+                "aria-label": "",
+                "type": "textarea",
+                "instructions": "A decorative accent quote that appears prominently. Will be displayed with quotation styling.",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_opening_enabled",
+                            "operator": "==",
+                            "value": "1"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "rows": 3,
+                "placeholder": "e.g., After an intensive strategic offsite in Madrid, DHL needed contrast — not more content, but connection.",
+                "new_lines": ""
+            },
+            {
+                "key": "field_context_tab",
+                "label": "Context & Objective",
+                "name": "",
+                "aria-label": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0,
+                "selected": 0
+            },
+            {
+                "key": "field_context_title",
+                "label": "Section Title",
+                "name": "context_title",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "Context",
+                "maxlength": "",
+                "placeholder": ""
+            },
+            {
+                "key": "field_context_description",
+                "label": "Description",
+                "name": "context_description",
+                "aria-label": "",
+                "type": "wysiwyg",
+                "instructions": "Describe the context and objective for this case study.",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "tabs": "all",
+                "toolbar": "basic",
+                "media_upload": 0,
+                "delay": 0
+            },
+            {
+                "key": "field_context_image",
+                "label": "Image",
+                "name": "context_image",
+                "aria-label": "",
+                "type": "image",
+                "instructions": "Image displayed alongside the context content.",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "return_format": "array",
+                "library": "all",
+                "min_width": "",
+                "min_height": "",
+                "min_size": "",
+                "max_width": "",
+                "max_height": "",
+                "max_size": "",
+                "mime_types": "",
+                "preview_size": "medium"
+            },
+            {
+                "key": "field_strategic_approach_tab",
+                "label": "Strategic Approach",
+                "name": "",
+                "aria-label": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0,
+                "selected": 0
+            },
+            {
+                "key": "field_approach_enabled",
+                "label": "Show Strategic Approach",
+                "name": "approach_enabled",
+                "aria-label": "",
+                "type": "true_false",
+                "instructions": "Toggle to show/hide the strategic approach section",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "message": "",
+                "default_value": 1,
+                "ui": 1,
+                "ui_on_text": "Show",
+                "ui_off_text": "Hide"
+            },
+            {
+                "key": "field_approach_title",
+                "label": "Section Title",
+                "name": "approach_title",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_approach_enabled",
+                            "operator": "==",
+                            "value": "1"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "Strategic Approach",
+                "maxlength": "",
+                "placeholder": ""
+            },
+            {
+                "key": "field_approach_description",
+                "label": "Description",
+                "name": "approach_description",
+                "aria-label": "",
+                "type": "textarea",
+                "instructions": "Brief description of your strategic approach.",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_approach_enabled",
+                            "operator": "==",
+                            "value": "1"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "rows": 3,
+                "placeholder": "e.g., Flow over fulfilment",
+                "new_lines": ""
+            },
+            {
+                "key": "field_approach_principles",
+                "label": "Principles",
+                "name": "approach_principles",
+                "aria-label": "",
+                "type": "repeater",
+                "instructions": "Add the guiding principles for your strategic approach.",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_approach_enabled",
+                            "operator": "==",
+                            "value": "1"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "block",
+                "pagination": 0,
+                "min": 0,
+                "max": 0,
+                "collapsed": "field_principle_title",
+                "button_label": "Add Principle",
+                "rows_per_page": 20,
+                "sub_fields": [
+                    {
+                        "key": "field_principle_title",
+                        "label": "Title",
+                        "name": "title",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "50",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "placeholder": "e.g., Arrival without friction",
+                        "parent_repeater": "field_approach_principles"
+                    },
+                    {
+                        "key": "field_principle_description",
+                        "label": "Description",
+                        "name": "description",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "50",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "placeholder": "Short description of this principle",
+                        "parent_repeater": "field_approach_principles"
+                    }
+                ]
+            },
+            {
+                "key": "field_journey_tab",
+                "label": "Experience Journey",
+                "name": "",
+                "aria-label": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0,
+                "selected": 0
+            },
+            {
+                "key": "field_journey_blocks",
+                "label": "Journey Blocks",
+                "name": "journey_blocks",
+                "aria-label": "",
+                "type": "repeater",
+                "instructions": "Add alternating image/text blocks to tell the journey story.",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "block",
+                "pagination": 0,
+                "min": 1,
+                "max": 0,
+                "collapsed": "field_journey_title",
+                "button_label": "Add Journey Block",
+                "rows_per_page": 20,
+                "sub_fields": [
+                    {
+                        "key": "field_journey_label",
+                        "label": "Label",
+                        "name": "label",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "50",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "placeholder": "e.g., Day One, Evening, Afternoon",
+                        "parent_repeater": "field_journey_blocks"
+                    },
+                    {
+                        "key": "field_journey_title",
+                        "label": "Title",
+                        "name": "title",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "50",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "placeholder": "e.g., Arrival in Málaga",
+                        "parent_repeater": "field_journey_blocks"
+                    },
+                    {
+                        "key": "field_journey_image",
+                        "label": "Image",
+                        "name": "image",
+                        "aria-label": "",
+                        "type": "image",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "return_format": "array",
+                        "library": "all",
+                        "min_width": "",
+                        "min_height": "",
+                        "min_size": "",
+                        "max_width": "",
+                        "max_height": "",
+                        "max_size": "",
+                        "mime_types": "",
+                        "preview_size": "medium",
+                        "parent_repeater": "field_journey_blocks"
+                    },
+                    {
+                        "key": "field_journey_description",
+                        "label": "Description",
+                        "name": "description",
+                        "aria-label": "",
+                        "type": "wysiwyg",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "tabs": "all",
+                        "toolbar": "basic",
+                        "media_upload": 0,
+                        "delay": 0,
+                        "parent_repeater": "field_journey_blocks"
+                    }
+                ]
+            },
+            {
+                "key": "field_quotation_tab",
+                "label": "Featured Quotation",
+                "name": "",
+                "aria-label": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0,
+                "selected": 0
+            },
+            {
+                "key": "field_quotation_enabled",
+                "label": "Show Featured Quotation",
+                "name": "quotation_enabled",
+                "aria-label": "",
+                "type": "true_false",
+                "instructions": "Toggle to show/hide the featured quotation section",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "message": "",
+                "default_value": 1,
+                "ui": 1,
+                "ui_on_text": "Show",
+                "ui_off_text": "Hide"
+            },
+            {
+                "key": "field_quotation_image",
+                "label": "Background Image",
+                "name": "quotation_image",
+                "aria-label": "",
+                "type": "image",
+                "instructions": "Full-bleed background image for the quotation section.",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_quotation_enabled",
+                            "operator": "==",
+                            "value": "1"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "return_format": "array",
+                "library": "all",
+                "min_width": "",
+                "min_height": "",
+                "min_size": "",
+                "max_width": "",
+                "max_height": "",
+                "max_size": "",
+                "mime_types": "",
+                "preview_size": "medium"
+            },
+            {
+                "key": "field_quotation_text",
+                "label": "Quote / Statement",
+                "name": "quotation_text",
+                "aria-label": "",
+                "type": "textarea",
+                "instructions": "The featured quote or statement that will overlay the background image.",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_quotation_enabled",
+                            "operator": "==",
+                            "value": "1"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "rows": 3,
+                "placeholder": "e.g., Suspended between cliffs and open sky, the experience shifted perspective.",
+                "new_lines": ""
+            },
+            {
+                "key": "field_outcomes_tab",
+                "label": "Outcomes & Impact",
+                "name": "",
+                "aria-label": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0,
+                "selected": 0
+            },
+            {
+                "key": "field_outcomes_enabled",
+                "label": "Show Outcomes & Impact",
+                "name": "outcomes_enabled",
+                "aria-label": "",
+                "type": "true_false",
+                "instructions": "Toggle to show/hide the outcomes section",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "message": "",
+                "default_value": 1,
+                "ui": 1,
+                "ui_on_text": "Show",
+                "ui_off_text": "Hide"
+            },
+            {
+                "key": "field_outcomes_paragraph",
+                "label": "Overview Paragraph",
+                "name": "outcomes_paragraph",
+                "aria-label": "",
+                "type": "textarea",
+                "instructions": "Brief paragraph describing the overall outcomes.",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_outcomes_enabled",
+                            "operator": "==",
+                            "value": "1"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "rows": 3,
+                "placeholder": "",
+                "new_lines": ""
+            },
+            {
+                "key": "field_outcomes_statements",
+                "label": "Outcome Statements",
+                "name": "outcomes_statements",
+                "aria-label": "",
+                "type": "repeater",
+                "instructions": "Add up to 3 key outcome statements displayed as bullet points.",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_outcomes_enabled",
+                            "operator": "==",
+                            "value": "1"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "table",
+                "pagination": 0,
+                "min": 0,
+                "max": 3,
+                "collapsed": "",
+                "button_label": "Add Statement",
+                "rows_per_page": 20,
+                "sub_fields": [
+                    {
+                        "key": "field_outcome_statement",
+                        "label": "Statement",
+                        "name": "statement",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "placeholder": "e.g., An emotional shift from strategy to connection.",
+                        "parent_repeater": "field_outcomes_statements"
+                    }
+                ]
+            },
+            {
+                "key": "field_why_worked_tab",
+                "label": "Why It Worked",
+                "name": "",
+                "aria-label": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0,
+                "selected": 0
+            },
+            {
+                "key": "field_why_worked_reasons",
+                "label": "Reason Statements",
+                "name": "why_worked_reasons",
+                "aria-label": "",
+                "type": "repeater",
+                "instructions": "Add up to 8 reasons why this project worked (displayed as a list).",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "table",
+                "pagination": 0,
+                "min": 0,
+                "max": 8,
+                "collapsed": "",
+                "button_label": "Add Reason",
+                "rows_per_page": 20,
+                "sub_fields": [
+                    {
+                        "key": "field_reason_statement",
+                        "label": "Reason",
+                        "name": "reason",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "placeholder": "e.g., Strategy and incentive were separated, yet emotionally connected.",
+                        "parent_repeater": "field_why_worked_reasons"
+                    }
+                ]
+            },
+            {
+                "key": "field_cta_tab",
+                "label": "CTA Section",
+                "name": "",
+                "aria-label": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0,
+                "selected": 0
+            },
+            {
+                "key": "field_cta_text",
+                "label": "Call-to-Action Text",
+                "name": "cta_text",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "The main CTA heading text.",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "e.g., Looking to design an experience with intention?"
+            },
+            {
+                "key": "field_cta_button_text",
+                "label": "Button Text",
+                "name": "cta_button_text",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "Start a conversation",
+                "maxlength": "",
+                "placeholder": ""
+            },
+            {
+                "key": "field_cta_button_link",
+                "label": "Button Link",
+                "name": "cta_button_link",
+                "aria-label": "",
+                "type": "url",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": "https://"
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "portfolio_events"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "Portfolio case study fields for event showcase pages",
+        "show_in_rest": 0,
+        "modified": 1737820800
+    }
+]
