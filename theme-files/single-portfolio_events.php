@@ -91,6 +91,7 @@ $cta_button_link = get_field('cta_button_link', $id);
 
         <div class="container hero-content reveal active">
             <p class="hero-eyebrow">Case Study</p>
+            <div class="accent-line accent-line--light hero-accent"></div>
             <h1 class="hero-title"><?php echo esc_html(get_the_title()); ?></h1>
             <?php if ($hero_subheading) : ?>
                 <p class="hero-subtitle"><?php echo esc_html($hero_subheading); ?></p>
@@ -98,9 +99,8 @@ $cta_button_link = get_field('cta_button_link', $id);
         </div>
 
         <div class="scroll-indicator">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-            </svg>
+            <div class="scroll-indicator-line"></div>
+            <span class="scroll-indicator-text">Scroll</span>
         </div>
     </header>
 
@@ -120,13 +120,21 @@ $cta_button_link = get_field('cta_button_link', $id);
             <section class="section-snapshot">
                 <div class="container">
                     <div class="snapshot-grid">
-                        <?php foreach ($snapshot_items as $label => $value) :
+                        <?php
+                        $items_array = array_filter($snapshot_items);
+                        $total_items = count($items_array);
+                        $current_item = 0;
+                        foreach ($snapshot_items as $label => $value) :
                             if (!empty($value)) :
+                                $current_item++;
                         ?>
-                                <div class="snapshot-item reveal">
+                                <div class="snapshot-item reveal reveal-delay-<?php echo $current_item; ?>">
                                     <span class="snapshot-label"><?php echo esc_html($label); ?></span>
                                     <span class="snapshot-value"><?php echo esc_html($value); ?></span>
                                 </div>
+                                <?php if ($current_item < $total_items) : ?>
+                                    <div class="snapshot-divider"></div>
+                                <?php endif; ?>
                         <?php
                             endif;
                         endforeach;
@@ -142,8 +150,9 @@ $cta_button_link = get_field('cta_button_link', $id);
     <!-- 3️⃣ OPENING STATEMENT -->
     <?php if ($opening_enabled && $opening_quote) : ?>
         <section class="section-opening">
-            <div class="container opening-container">
-                <p class="opening-quote reveal">
+            <div class="container opening-container reveal">
+                <div class="accent-line opening-accent"></div>
+                <p class="opening-quote">
                     "<?php echo esc_html($opening_quote); ?>"
                 </p>
             </div>
@@ -155,6 +164,7 @@ $cta_button_link = get_field('cta_button_link', $id);
         <div class="container">
             <div class="context-grid">
                 <div class="context-content reveal">
+                    <span class="context-eyebrow">The Brief</span>
                     <h2 class="context-title"><?php echo esc_html($context_title); ?></h2>
                     <?php if ($context_description) : ?>
                         <div class="context-description">
@@ -184,12 +194,12 @@ $cta_button_link = get_field('cta_button_link', $id);
                 </div>
 
                 <?php if ($approach_principles && is_array($approach_principles) && count($approach_principles) > 0) : ?>
-                    <div class="principles-grid reveal">
+                    <div class="principles-grid">
                         <?php
                         $principle_num = 1;
                         foreach ($approach_principles as $principle) :
                         ?>
-                            <div class="principle-item">
+                            <div class="principle-item reveal reveal-delay-<?php echo $principle_num; ?>">
                                 <p class="principle-number"><?php echo str_pad($principle_num, 2, '0', STR_PAD_LEFT); ?></p>
                                 <?php if (!empty($principle['title'])) : ?>
                                     <h3 class="principle-title"><?php echo esc_html($principle['title']); ?></h3>
@@ -230,7 +240,7 @@ $cta_button_link = get_field('cta_button_link', $id);
                                         class="journey-image">
                                 <?php endif; ?>
                             </div>
-                            <div class="journey-content reveal">
+                            <div class="journey-content reveal reveal-delay-1">
                                 <?php if ($block_label) : ?>
                                     <span class="journey-label"><?php echo esc_html($block_label); ?></span>
                                 <?php endif; ?>
@@ -268,6 +278,7 @@ $cta_button_link = get_field('cta_button_link', $id);
             </div>
             <?php if ($quotation_text) : ?>
                 <div class="quotation-content reveal">
+                    <div class="accent-line accent-line--light accent-line--center quotation-accent"></div>
                     <p class="quotation-text">
                         "<?php echo esc_html($quotation_text); ?>"
                     </p>
@@ -279,11 +290,14 @@ $cta_button_link = get_field('cta_button_link', $id);
     <!-- 8️⃣ OUTCOMES & IMPACT -->
     <?php if ($outcomes_enabled && ($outcomes_paragraph || $outcomes_statements)) : ?>
         <section class="section-outcomes">
-            <div class="container outcomes-container reveal">
-                <h2 class="outcomes-title">Outcomes & Impact</h2>
+            <div class="container outcomes-container">
+                <div class="reveal">
+                    <span class="outcomes-eyebrow">Results</span>
+                    <h2 class="outcomes-title">Outcomes & Impact</h2>
+                </div>
 
                 <?php if ($outcomes_paragraph) : ?>
-                    <p class="outcomes-paragraph"><?php echo esc_html($outcomes_paragraph); ?></p>
+                    <p class="outcomes-paragraph reveal"><?php echo esc_html($outcomes_paragraph); ?></p>
                 <?php endif; ?>
 
                 <?php if ($outcomes_statements && is_array($outcomes_statements)) : ?>
@@ -294,7 +308,8 @@ $cta_button_link = get_field('cta_button_link', $id);
                             $statement = $outcome['statement'] ?? '';
                             if ($statement) :
                         ?>
-                                <div class="outcome-item">
+                                <div class="outcome-item reveal reveal-delay-<?php echo $outcome_num; ?>">
+                                    <div class="outcome-line"></div>
                                     <p class="outcome-number"><?php echo str_pad($outcome_num, 2, '0', STR_PAD_LEFT); ?></p>
                                     <p class="outcome-statement"><?php echo esc_html($statement); ?></p>
                                 </div>
@@ -313,14 +328,17 @@ $cta_button_link = get_field('cta_button_link', $id);
     <?php if ($why_worked_reasons && is_array($why_worked_reasons)) : ?>
         <section class="section-why-worked">
             <div class="container why-worked-container">
-                <h2 class="why-worked-title">Why This Worked</h2>
+                <div class="why-worked-header reveal">
+                    <span class="why-worked-eyebrow">Reflection</span>
+                    <h2 class="why-worked-title">Why This Worked</h2>
+                </div>
                 <ul class="reasons-list reveal">
                     <?php foreach ($why_worked_reasons as $reason_item) :
                         $reason = $reason_item['reason'] ?? '';
                         if ($reason) :
                     ?>
                             <li class="reason-item">
-                                <span class="reason-check">✓</span>
+                                <span class="reason-marker"></span>
                                 <span class="reason-text"><?php echo esc_html($reason); ?></span>
                             </li>
                     <?php
@@ -335,6 +353,7 @@ $cta_button_link = get_field('cta_button_link', $id);
     <!-- 🔟 FINAL CTA -->
     <footer class="section-cta">
         <div class="container reveal">
+            <div class="accent-line accent-line--center cta-accent"></div>
             <?php if ($cta_text) : ?>
                 <p class="cta-text"><?php echo esc_html($cta_text); ?></p>
             <?php endif; ?>
