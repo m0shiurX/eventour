@@ -188,8 +188,13 @@ $cta_button_link = get_field('cta_button_link', $id);
             <div class="container">
                 <div class="approach-header reveal">
                     <span class="approach-eyebrow">Strategic Approach</span>
+                    <?php if ($approach_title) : ?>
+                        <h2 class="approach-title"><?php echo esc_html($approach_title); ?></h2>
+                    <?php endif; ?>
                     <?php if ($approach_description) : ?>
-                        <h2 class="approach-title"><?php echo esc_html($approach_description); ?></h2>
+                        <div class="context-description">
+                            <?php echo wp_kses_post($approach_description); ?>
+                        </div>
                     <?php endif; ?>
                 </div>
 
