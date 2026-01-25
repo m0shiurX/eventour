@@ -1,0 +1,126 @@
+.np-inspiration-heading-wrap-container .np-inspiration-heading-container {
+    margin: 9px 9px 9px 9px;
+    box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.15);
+    transition: 0.5s;
+}
+.np-inspiration-heading-wrap-container .np-inspiration-items {
+    position: relative;
+}
+.np-inspiration-heading-wrap-container .np-inspiration-items .np-post-categories {
+    margin: 0px 0px 0px 0px;
+    padding: 5px 5px 5px 5px;
+    color: #FFFFFF;
+    background: #886e4f;
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-family: "Raleway", Sans-serif;
+    font-size: 12px;
+    text-transform: uppercase;
+    line-height: 18px;
+    font-weight: 400;
+}
+.np-inspiration-heading-wrap-container .np-inspiration-items .np-inspiration-image {
+    margin-bottom: 20px;
+    width: 100%;
+    aspect-ratio: 1 / 0.7;
+}
+.np-inspiration-heading-wrap-container .np-inspiration-items .np-inspiration-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.np-inspiration-heading-wrap-container .np-inspiration-items .np-inspiration-heading-text {
+    padding: 0 30px 20px 30px;
+}
+.np-inspiration-heading-wrap-container .np-inspiration-items .np-inspiration-heading-text h5 {
+    text-align: left;
+    margin: 0;
+    display: -webkit-box;
+    max-width: 100%;
+    height: 50px;
+    margin: 0 auto;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.np-inspiration-heading-wrap-container .np-inspiration-items .np-inspiration-heading-text h5 a{
+ color: #886E4F;
+ font-family: "Times New Roman", Sans-serif;
+ font-size: 21px;
+ font-weight: 400;
+}
+.np-inspiration-heading-wrap-container .np-inspiration-items .np-inspiration-heading-text .np-read-more-main .fa{
+    margin-left: 5px;
+    font-size: 12px;
+    color: #886E4F;
+}
+.np-inspiration-heading-wrap-container .np-inspiration-items .np-inspiration-heading-text p{
+    color: #777777;
+    text-align: left;
+    font-family: "Raleway", Sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5em;
+    margin: 20px 0;
+}
+.np-inspiration-heading-wrap-container .np-inspiration-items .np-inspiration-heading-text .np-site-know-more{
+    font-family: "EB Garamond", Sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    color: #886E4F;
+    background-color: #FFFFFF;
+    padding: 12px 0 12px 0;
+    display: inline-block;
+}
+.np-inspiration-heading-wrap-container .np-inspiration-items .np-post-date{
+    color: #ADADAD;
+    font-family: "Raleway", Sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    display: inline-block;
+    width: 100%;
+    padding: 10px 30px 10px 30px;
+    margin: 0;
+    border-top: 1px solid #EAEAEA;
+}
+.np-inspiration-heading-wrap-container .np-inspiration-heading-container:hover{
+    box-shadow: 0px 0px 30px 0px rgba(0, 0, 0, 0.15);
+}
+#search-input{position: relative;}
+.section-load-More-Btn-wrap #loadMoreBtn {
+    color: white;
+    border: unset;
+    max-width: 200px;
+    width: 100%;
+    margin-top: 20px;
+}
+.section-load-More-button-wrap button#load-more-custom-button {
+    color: white;
+    border: unset;
+    max-width: 200px;
+    width: 100%;
+    margin-top: 20px;
+}
+.section-load-More-button-wrap button#load-more-custom-button:hover{
+    background-color: #D0B488;
+}
+.section-load-More-button-wrap{
+    text-align: center;
+}
+.section-load-More-Btn-wrap #loadMoreBtn:hover{
+    background-color: #D0B488;
+}
+.section-load-More-Btn-wrap{text-align:center;}
+#search-form svg{
+    top: 50% !important;
+    right: 10px !important;
+    transform: translate(-50%, -50%);
+    width: 10px !important;
+}
+#search-form svg path{    fill: #886e4f;}
+@media only screen and (max-width: 767px) {
+    .np-inspiration-heading-wrap-container .np-inspiration-items .np-inspiration-heading-text h5 a{font-size: 25px;}
+}

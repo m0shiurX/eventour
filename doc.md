@@ -1,5 +1,4 @@
 From Strategy to Connection
-
 A DHL Incentive Experience in Málaga
 
 Project Snapshot

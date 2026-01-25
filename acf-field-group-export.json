@@ -1,0 +1,436 @@
+[
+    {
+        "key": "group_portfolio_case_study_premium",
+        "title": "Portfolio Case Study",
+        "fields": [
+            {
+                "key": "field_case_study_hero_section",
+                "label": "Hero Section",
+                "name": "hero_section",
+                "type": "group",
+                "instructions": "Configure the hero banner section at the top of the portfolio page",
+                "sub_fields": [
+                    {
+                        "key": "field_hero_eyebrow",
+                        "label": "Eyebrow Text",
+                        "name": "eyebrow_text",
+                        "type": "text",
+                        "default_value": "CASE STUDY",
+                        "placeholder": "e.g., CASE STUDY, PROJECT, EXPERIENCE"
+                    },
+                    {
+                        "key": "field_hero_subheading",
+                        "label": "Sub-heading",
+                        "name": "subheading",
+                        "type": "text",
+                        "placeholder": "e.g., A DHL Incentive Experience in Málaga"
+                    },
+                    {
+                        "key": "field_hero_gradient_opacity",
+                        "label": "Hero Overlay Opacity",
+                        "name": "overlay_opacity",
+                        "type": "number",
+                        "default_value": 50,
+                        "min": 0,
+                        "max": 100,
+                        "instructions": "Overlay darkness (0-100)"
+                    }
+                ]
+            },
+            {
+                "key": "field_project_snapshot",
+                "label": "Project Snapshot",
+                "name": "project_snapshot",
+                "type": "group",
+                "instructions": "Quick context metadata displayed horizontally",
+                "sub_fields": [
+                    {
+                        "key": "field_snapshot_client",
+                        "label": "Client",
+                        "name": "client",
+                        "type": "text",
+                        "placeholder": "e.g., DHL"
+                    },
+                    {
+                        "key": "field_snapshot_type",
+                        "label": "Event Type",
+                        "name": "event_type",
+                        "type": "text",
+                        "placeholder": "e.g., Incentive & Leadership Offsite"
+                    },
+                    {
+                        "key": "field_snapshot_location",
+                        "label": "Location",
+                        "name": "location",
+                        "type": "text",
+                        "placeholder": "e.g., Málaga, Spain"
+                    },
+                    {
+                        "key": "field_snapshot_date",
+                        "label": "Date",
+                        "name": "date",
+                        "type": "text",
+                        "placeholder": "e.g., December 2025"
+                    },
+                    {
+                        "key": "field_snapshot_guests",
+                        "label": "Number of Guests",
+                        "name": "guests",
+                        "type": "number",
+                        "placeholder": "e.g., 50"
+                    },
+                    {
+                        "key": "field_snapshot_services",
+                        "label": "Services",
+                        "name": "services",
+                        "type": "textarea",
+                        "placeholder": "Comma-separated or line-separated list",
+                        "rows": 3
+                    }
+                ]
+            },
+            {
+                "key": "field_opening_statement",
+                "label": "Opening Statement",
+                "name": "opening_statement",
+                "type": "textarea",
+                "rows": 4,
+                "placeholder": "Large editorial paragraph. e.g., 'After an intensive strategic offsite in Madrid, DHL needed contrast — not more content, but connection.'",
+                "instructions": "This appears as a large editorial paragraph before the context section"
+            },
+            {
+                "key": "field_context_section",
+                "label": "Context & Objective",
+                "name": "context_section",
+                "type": "group",
+                "instructions": "Two-column section: text on left, image on right",
+                "sub_fields": [
+                    {
+                        "key": "field_context_title",
+                        "label": "Section Title",
+                        "name": "title",
+                        "type": "text",
+                        "default_value": "Context"
+                    },
+                    {
+                        "key": "field_context_eyebrow",
+                        "label": "Eyebrow Label",
+                        "name": "eyebrow",
+                        "type": "text",
+                        "default_value": "The Brief"
+                    },
+                    {
+                        "key": "field_context_paragraphs",
+                        "label": "Content Paragraphs",
+                        "name": "paragraphs",
+                        "type": "textarea",
+                        "rows": 8,
+                        "placeholder": "Enter 2-3 paragraphs. Separate with double line breaks.",
+                        "instructions": "Max 3 lines per paragraph for readability"
+                    },
+                    {
+                        "key": "field_context_image",
+                        "label": "Context Image",
+                        "name": "image",
+                        "type": "image",
+                        "return_format": "array",
+                        "instructions": "Right column image showing context/contrast"
+                    }
+                ]
+            },
+            {
+                "key": "field_strategic_approach",
+                "label": "Strategic Approach",
+                "name": "strategic_approach",
+                "type": "group",
+                "instructions": "Your guiding principles section",
+                "sub_fields": [
+                    {
+                        "key": "field_approach_eyebrow",
+                        "label": "Eyebrow",
+                        "name": "eyebrow",
+                        "type": "text",
+                        "default_value": "Strategic Approach"
+                    },
+                    {
+                        "key": "field_approach_headline",
+                        "label": "Main Principle Headline",
+                        "name": "headline",
+                        "type": "text",
+                        "placeholder": "e.g., Flow over fulfilment"
+                    },
+                    {
+                        "key": "field_approach_bg_color",
+                        "label": "Background Color",
+                        "name": "background_color",
+                        "type": "select",
+                        "choices": {
+                            "subtle-gray": "Subtle Gray (F3F3F1)",
+                            "off-white": "Off-White (FAFAF8)",
+                            "white": "White"
+                        },
+                        "default_value": "subtle-gray"
+                    },
+                    {
+                        "key": "field_approach_principles",
+                        "label": "Principles",
+                        "name": "principles",
+                        "type": "repeater",
+                        "min": 3,
+                        "max": 5,
+                        "button_label": "Add Principle",
+                        "sub_fields": [
+                            {
+                                "key": "field_principle_number",
+                                "label": "Number",
+                                "name": "number",
+                                "type": "text",
+                                "placeholder": "01, 02, 03, etc."
+                            },
+                            {
+                                "key": "field_principle_title",
+                                "label": "Principle Title",
+                                "name": "title",
+                                "type": "text",
+                                "placeholder": "e.g., Arrival without friction"
+                            },
+                            {
+                                "key": "field_principle_description",
+                                "label": "Description",
+                                "name": "description",
+                                "type": "textarea",
+                                "rows": 2,
+                                "placeholder": "Short description of this principle"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "field_experience_journey",
+                "label": "Experience Journey",
+                "name": "experience_journey",
+                "type": "repeater",
+                "button_label": "Add Journey Block",
+                "min": 1,
+                "instructions": "Create alternating image/text blocks telling the journey story",
+                "sub_fields": [
+                    {
+                        "key": "field_journey_timing_label",
+                        "label": "Timing Label",
+                        "name": "timing_label",
+                        "type": "text",
+                        "placeholder": "e.g., Day One, Evening, Afternoon, Return Journey"
+                    },
+                    {
+                        "key": "field_journey_title",
+                        "label": "Block Title",
+                        "name": "title",
+                        "type": "text",
+                        "placeholder": "e.g., Arrival in Málaga"
+                    },
+                    {
+                        "key": "field_journey_image",
+                        "label": "Block Image",
+                        "name": "image",
+                        "type": "image",
+                        "return_format": "array"
+                    },
+                    {
+                        "key": "field_journey_image_position",
+                        "label": "Image Position",
+                        "name": "image_position",
+                        "type": "select",
+                        "choices": {
+                            "left": "Left",
+                            "right": "Right"
+                        },
+                        "default_value": "left",
+                        "instructions": "Alternates automatically between blocks"
+                    },
+                    {
+                        "key": "field_journey_paragraphs",
+                        "label": "Content Paragraphs",
+                        "name": "paragraphs",
+                        "type": "textarea",
+                        "rows": 6,
+                        "placeholder": "2-3 short paragraphs. Separate with double line breaks."
+                    }
+                ]
+            },
+            {
+                "key": "field_featured_moment",
+                "label": "Featured Moment",
+                "name": "featured_moment",
+                "type": "group",
+                "instructions": "Full-bleed image with overlay quote",
+                "sub_fields": [
+                    {
+                        "key": "field_featured_image",
+                        "label": "Featured Image",
+                        "name": "image",
+                        "type": "image",
+                        "return_format": "array"
+                    },
+                    {
+                        "key": "field_featured_quote",
+                        "label": "Quote/Statement",
+                        "name": "quote",
+                        "type": "textarea",
+                        "rows": 3,
+                        "placeholder": "e.g., 'Suspended between cliffs and open sky, the experience shifted perspective.'"
+                    },
+                    {
+                        "key": "field_featured_overlay_opacity",
+                        "label": "Overlay Opacity",
+                        "name": "overlay_opacity",
+                        "type": "number",
+                        "default_value": 50,
+                        "min": 0,
+                        "max": 100
+                    }
+                ]
+            },
+            {
+                "key": "field_outcomes_impact",
+                "label": "Outcomes & Impact",
+                "name": "outcomes_impact",
+                "type": "group",
+                "instructions": "Results and impact section",
+                "sub_fields": [
+                    {
+                        "key": "field_outcomes_eyebrow",
+                        "label": "Eyebrow",
+                        "name": "eyebrow",
+                        "type": "text",
+                        "default_value": "Results"
+                    },
+                    {
+                        "key": "field_outcomes_title",
+                        "label": "Section Title",
+                        "name": "title",
+                        "type": "text",
+                        "default_value": "Outcomes & Impact"
+                    },
+                    {
+                        "key": "field_outcomes_items",
+                        "label": "Outcome Items",
+                        "name": "items",
+                        "type": "repeater",
+                        "min": 3,
+                        "max": 3,
+                        "button_label": "Add Outcome",
+                        "fields": [
+                            {
+                                "key": "field_outcome_number",
+                                "label": "Number",
+                                "name": "number",
+                                "type": "text",
+                                "placeholder": "01, 02, 03"
+                            },
+                            {
+                                "key": "field_outcome_text",
+                                "label": "Outcome Statement",
+                                "name": "text",
+                                "type": "textarea",
+                                "rows": 2,
+                                "placeholder": "e.g., An emotional shift from strategy to connection."
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "field_why_it_worked",
+                "label": "Why It Worked",
+                "name": "why_it_worked",
+                "type": "group",
+                "instructions": "Your expertise / key reasons",
+                "sub_fields": [
+                    {
+                        "key": "field_whyworked_eyebrow",
+                        "label": "Eyebrow",
+                        "name": "eyebrow",
+                        "type": "text",
+                        "default_value": "Reflection"
+                    },
+                    {
+                        "key": "field_whyworked_title",
+                        "label": "Section Title",
+                        "name": "title",
+                        "type": "text",
+                        "default_value": "Why This Worked"
+                    },
+                    {
+                        "key": "field_whyworked_reasons",
+                        "label": "Key Reasons",
+                        "name": "reasons",
+                        "type": "repeater",
+                        "min": 4,
+                        "max": 4,
+                        "button_label": "Add Reason",
+                        "fields": [
+                            {
+                                "key": "field_reason_text",
+                                "label": "Reason",
+                                "name": "text",
+                                "type": "textarea",
+                                "rows": 2,
+                                "placeholder": "e.g., Strategy and incentive were separated, yet emotionally connected"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "field_cta_section",
+                "label": "CTA Section",
+                "name": "cta_section",
+                "type": "group",
+                "instructions": "Final call-to-action",
+                "sub_fields": [
+                    {
+                        "key": "field_cta_text",
+                        "label": "CTA Text",
+                        "name": "text",
+                        "type": "textarea",
+                        "rows": 2,
+                        "placeholder": "e.g., Looking to design an experience with intention?"
+                    },
+                    {
+                        "key": "field_cta_button_text",
+                        "label": "Button Text",
+                        "name": "button_text",
+                        "type": "text",
+                        "default_value": "Start a conversation"
+                    },
+                    {
+                        "key": "field_cta_button_link",
+                        "label": "Button Link",
+                        "name": "button_link",
+                        "type": "link",
+                        "return_format": "array"
+                    }
+                ]
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "portfolio_events"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "Premium case study portfolio fields with all sections",
+        "show_in_rest": 0
+    }
+]
