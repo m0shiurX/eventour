@@ -561,18 +561,19 @@
 
 .premium-portfolio .approach-title {
     font-family: var(--font-serif);
-    font-size: 2.25rem;
+    font-size: 2.0rem;
+    margin-bottom: 1rem;
 }
 
 @media (min-width: 768px) {
     .premium-portfolio .approach-title {
-        font-size: 3rem;
+        font-size: 2.5rem;
     }
 }
 
 @media (min-width: 1024px) {
     .premium-portfolio .approach-title {
-        font-size: 3.75rem;
+        font-size: 2.75rem;
     }
 }
 
