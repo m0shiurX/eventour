@@ -44,9 +44,14 @@ $opening_enabled = get_field('opening_enabled', $id);
 $opening_quote = get_field('opening_quote', $id);
 
 // Context & Objective
-$context_title = get_field('context_title', $id) ?: 'Context';
+$context_title = get_field('context_title', $id);
 $context_description = get_field('context_description', $id);
 $context_image = get_field('context_image', $id);
+
+// The Brief
+$brief_title = get_field('brief_title', $id);
+$brief_description = get_field('brief_description', $id);
+$hide_post_content = get_field('hide_post_content', $id);
 
 // Strategic Approach
 $approach_enabled = get_field('approach_enabled', $id);
@@ -71,14 +76,13 @@ $outcomes_statements = get_field('outcomes_statements', $id);
 $why_worked_reasons = get_field('why_worked_reasons', $id);
 
 // CTA Section
-$cta_text = get_field('cta_text', $id);
+$cta_text = get_field('cta_text', $id) ?: 'Looking to design an experience with intention?';
 $cta_button_text = get_field('cta_button_text', $id) ?: 'Start a conversation';
 $cta_button_link = get_field('cta_button_link', $id);
 
 ?>
 
 <div class="premium-portfolio">
-
     <!-- 1️⃣ HERO SECTION -->
     <header class="section-hero">
         <div class="hero-background">
@@ -90,12 +94,10 @@ $cta_button_link = get_field('cta_button_link', $id);
         </div>
 
         <div class="container hero-content reveal active">
-            <p class="hero-eyebrow">Case Study</p>
-            <div class="accent-line accent-line--light hero-accent"></div>
-            <h1 class="hero-title"><?php echo esc_html(get_the_title()); ?></h1>
             <?php if ($hero_subheading) : ?>
                 <p class="hero-subtitle"><?php echo esc_html($hero_subheading); ?></p>
             <?php endif; ?>
+            <h1 class="hero-title"><?php echo esc_html(get_the_title()); ?></h1>
         </div>
 
         <div class="scroll-indicator">
@@ -121,20 +123,16 @@ $cta_button_link = get_field('cta_button_link', $id);
                 <div class="container">
                     <div class="snapshot-grid">
                         <?php
-                        $items_array = array_filter($snapshot_items);
-                        $total_items = count($items_array);
                         $current_item = 0;
                         foreach ($snapshot_items as $label => $value) :
                             if (!empty($value)) :
                                 $current_item++;
+                                $delay = min($current_item, 6); // Cap delay at 6
                         ?>
-                                <div class="snapshot-item reveal reveal-delay-<?php echo $current_item; ?>">
+                                <div class="snapshot-item reveal reveal-delay-<?php echo $delay; ?>">
                                     <span class="snapshot-label"><?php echo esc_html($label); ?></span>
                                     <span class="snapshot-value"><?php echo esc_html($value); ?></span>
                                 </div>
-                                <?php if ($current_item < $total_items) : ?>
-                                    <div class="snapshot-divider"></div>
-                                <?php endif; ?>
                         <?php
                             endif;
                         endforeach;
@@ -159,28 +157,60 @@ $cta_button_link = get_field('cta_button_link', $id);
         </section>
     <?php endif; ?>
 
-    <!-- 4️⃣ CONTEXT & OBJECTIVE -->
-    <section class="section-context">
-        <div class="container">
-            <div class="context-grid">
-                <div class="context-content reveal">
-                    <span class="context-eyebrow">The Brief</span>
-                    <h2 class="context-title"><?php echo esc_html($context_title); ?></h2>
-                    <?php if ($context_description) : ?>
-                        <div class="context-description">
-                            <?php echo wp_kses_post($context_description); ?>
+    <!-- 4️⃣ CONTEXT & BRIEF -->
+    <?php if ($context_title || $context_description || ($context_image && !empty($context_image['url'])) || $brief_title || $brief_description) : ?>
+        <section class="section-context">
+            <div class="container">
+                <?php if ($context_title || $context_description || ($context_image && !empty($context_image['url']))) : ?>
+                    <div class="context-grid">
+                        <div class="context-content reveal">
+                            <span class="context-eyebrow">The Context</span>
+                            <?php if ($context_title) : ?>
+                                <h2 class="context-title"><?php echo esc_html($context_title); ?></h2>
+                            <?php endif; ?>
+
+                            <?php if ($context_description) : ?>
+                                <div class="context-description">
+                                    <?php echo wp_kses_post($context_description); ?>
+                                </div>
+                            <?php endif; ?>
                         </div>
-                    <?php endif; ?>
-                </div>
-                <?php if ($context_image && !empty($context_image['url'])) : ?>
-                    <div class="context-image-wrap reveal">
-                        <img src="<?php echo esc_url($context_image['url']); ?>"
-                            alt="<?php echo esc_attr($context_image['alt'] ?: $context_title); ?>">
+                        <?php if ($context_image && !empty($context_image['url'])) : ?>
+                            <div class="context-image-wrap reveal reveal-delay-1">
+                                <img src="<?php echo esc_url($context_image['url']); ?>"
+                                    alt="<?php echo esc_attr($context_image['alt'] ?: $context_title); ?>">
+                            </div>
+                        <?php endif; ?>
+                    </div>
+                <?php endif; ?>
+
+                <?php if ($brief_title || $brief_description) : ?>
+                    <div class="brief-section">
+                        <div class="brief-container">
+                            <div class="brief-content reveal">
+                                <?php if ($brief_title) : ?>
+                                    <h2 class="brief-title"><?php echo esc_html($brief_title); ?></h2>
+                                <?php endif; ?>
+
+                                <?php if ($brief_description) : ?>
+                                    <div class="brief-description">
+                                        <?php echo wp_kses_post($brief_description); ?>
+                                    </div>
+                                <?php endif; ?>
+                            </div>
+                        </div>
                     </div>
                 <?php endif; ?>
             </div>
+        </section>
+    <?php endif; ?>
+
+    <!-- Fallback Original Content	 -->
+    <?php if (!$hide_post_content) : ?>
+        <div class="container post-body context-description">
+            <?php echo the_content(); ?>
         </div>
-    </section>
+    <?php endif; ?>
 
     <!-- 5️⃣ STRATEGIC APPROACH -->
     <?php if ($approach_enabled) : ?>
