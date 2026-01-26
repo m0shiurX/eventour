@@ -389,25 +389,53 @@ $gallery_images = get_field('portfolio_gallery', $id);
     <?php endif; ?>
 
     <!-- 🔟 GALLERY -->
-    <?php if ($gallery_images): ?>
+    <?php if ($gallery_images):
+        $total_images = count($gallery_images);
+        $display_limit = 4;
+        $visible_images = array_slice($gallery_images, 0, $display_limit);
+
+        // Prepare JSON data for JS Lightbox
+        $gallery_data = [];
+        foreach ($gallery_images as $img) {
+            $id = is_array($img) ? $img['ID'] : $img;
+            $url = wp_get_attachment_image_url($id, 'full');
+            $gallery_data[] = ['src' => $url];
+        }
+    ?>
         <section class="section-gallery">
             <div class="container gallery-container">
                 <div class="gallery-header reveal">
                     <span class="gallery-eyebrow">Visuals</span>
                     <h2 class="gallery-title">Gallery</h2>
                 </div>
-                <div class="gallery-grid">
-                    <?php foreach ($gallery_images as $image): ?>
-                        <div class="gallery-item reveal">
-                            <?php
-                            // Check if image is array (ACF Array return format) or ID
-                            $img_id = is_array($image) ? $image['ID'] : $image;
-                            echo wp_get_attachment_image($img_id, 'large', false, ['class' => 'gallery-image']);
-                            ?>
+
+                <div class="gallery-grid-compact">
+                    <?php foreach ($visible_images as $index => $image):
+                        $img_id = is_array($image) ? $image['ID'] : $image;
+                        // Check if this is the last visible item AND we have more images hidden
+                        $is_last_visible = ($index === $display_limit - 1) && ($total_images > $display_limit);
+                        $more_count = $total_images - $display_limit;
+                    ?>
+                        <div class="gallery-item-compact reveal <?php echo $is_last_visible ? 'gallery-trigger-more' : ''; ?>"
+                            data-index="<?php echo $index; ?>">
+
+                            <?php echo wp_get_attachment_image($img_id, 'large', false, ['class' => 'gallery-image']); ?>
+
+                            <?php if ($is_last_visible): ?>
+                                <div class="gallery-more-overlay">
+                                    <span class="gallery-more-count">+<?php echo $more_count + 1; // Include this one in the count 
+                                                                        ?></span>
+                                    <span class="gallery-more-text">More</span>
+                                </div>
+                            <?php endif; ?>
                         </div>
                     <?php endforeach; ?>
                 </div>
             </div>
+
+            <script>
+                window.portfolioGalleryImages = <?php echo json_encode($gallery_data); ?>;
+            </script>
         </section>
     <?php endif; ?>
 

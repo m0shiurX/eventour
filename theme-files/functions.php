@@ -26,7 +26,7 @@ function hello_elementor_child_enqueue_scripts()
 
     // Portfolio Events single page styles (Pure CSS - no Tailwind)
     if (is_single() && 'portfolio_events' == get_post_type()) {
-        wp_enqueue_style('premium-portfolio-styles', get_stylesheet_directory_uri() . '/assets/css/premium-portfolio-styles.css', array(), '2.0.14');
+        wp_enqueue_style('premium-portfolio-styles', get_stylesheet_directory_uri() . '/assets/css/premium-portfolio-styles.css', array(), '2.1.0');
     }
 
     // Inspiration page styles
@@ -58,7 +58,7 @@ function wwt_custom_scripts()
 
     // Portfolio Events scroll animations
     if (is_single() && 'portfolio_events' == get_post_type()) {
-        wp_enqueue_script('portfolio-scripts', get_stylesheet_directory_uri() . '/assets/js/portfolio-scripts.js', array(), '1.0.0', true);
+        wp_enqueue_script('portfolio-scripts', get_stylesheet_directory_uri() . '/assets/js/portfolio-scripts.js', array(), '2.1.0', true);
     }
 
     wp_localize_script(
