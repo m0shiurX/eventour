@@ -80,6 +80,9 @@ $cta_text = get_field('cta_text', $id) ?: 'Looking to design an experience with 
 $cta_button_text = get_field('cta_button_text', $id) ?: 'Start a conversation';
 $cta_button_link = get_field('cta_button_link', $id);
 
+// Gallery Images
+$gallery_images = get_field('portfolio_gallery', $id);
+
 ?>
 
 <div class="premium-portfolio">
@@ -385,7 +388,30 @@ $cta_button_link = get_field('cta_button_link', $id);
         </section>
     <?php endif; ?>
 
-    <!-- 🔟 FINAL CTA -->
+    <!-- 🔟 GALLERY -->
+    <?php if ($gallery_images): ?>
+        <section class="section-gallery">
+            <div class="container gallery-container">
+                <div class="gallery-header reveal">
+                    <span class="gallery-eyebrow">Visuals</span>
+                    <h2 class="gallery-title">Gallery</h2>
+                </div>
+                <div class="gallery-grid">
+                    <?php foreach ($gallery_images as $image): ?>
+                        <div class="gallery-item reveal">
+                            <?php
+                            // Check if image is array (ACF Array return format) or ID
+                            $img_id = is_array($image) ? $image['ID'] : $image;
+                            echo wp_get_attachment_image($img_id, 'large', false, ['class' => 'gallery-image']);
+                            ?>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+        </section>
+    <?php endif; ?>
+
+    <!-- 1️⃣1️⃣ FINAL CTA -->
     <footer class="section-cta">
         <div class="container reveal">
             <div class="accent-line accent-line--center cta-accent"></div>

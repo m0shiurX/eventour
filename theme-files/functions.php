@@ -26,7 +26,7 @@ function hello_elementor_child_enqueue_scripts()
 
     // Portfolio Events single page styles (Pure CSS - no Tailwind)
     if (is_single() && 'portfolio_events' == get_post_type()) {
-        wp_enqueue_style('premium-portfolio-styles', get_stylesheet_directory_uri() . '/assets/css/premium-portfolio-styles.css', array(), '2.0.0');
+        wp_enqueue_style('premium-portfolio-styles', get_stylesheet_directory_uri() . '/assets/css/premium-portfolio-styles.css', array(), '2.0.14');
     }
 
     // Inspiration page styles
@@ -42,7 +42,7 @@ add_action('wp_enqueue_scripts', 'hello_elementor_child_enqueue_scripts', 20);
 function add_premium_portfolio_body_class($classes)
 {
     if (is_single() && 'portfolio_events' == get_post_type()) {
-        $classes[] = 'premium-portfolio';
+        $classes[] = 'premium-portfolio-page';
     }
     return $classes;
 }
