@@ -586,7 +586,7 @@
 
 @media (min-width: 768px) {
     .premium-portfolio .brief-content {
-        text-align: center;
+        text-align: justify;
     }
 }
 
@@ -596,21 +596,25 @@
     margin-bottom: 2rem;
     line-height: 1.3;
     color: var(--charcoal);
+
 }
 
 @media (min-width: 768px) {
     .premium-portfolio .brief-title {
         font-size: 2rem;
         margin-bottom: 2.5rem;
+        text-align: center;
     }
 }
 
+.premium-portfolio .approach-description,
 .premium-portfolio .brief-description {
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
 }
 
+.premium-portfolio .approach-description p,
 .premium-portfolio .brief-description p {
     line-height: 1.85;
     color: #4A4A4A;
@@ -620,9 +624,60 @@
 }
 
 @media (min-width: 768px) {
+
+    .premium-portfolio .approach-description p,
     .premium-portfolio .brief-description p {
         font-size: 1.0625rem;
     }
+}
+
+/* Brief list styling - elegant centered bullets */
+.premium-portfolio .approach-description ul,
+.premium-portfolio .brief-description ul {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+@media (min-width: 768px) {
+
+    .premium-portfolio .approach-description ul,
+    .premium-portfolio .brief-description ul {
+        align-items: flex-start;
+        max-width: 30rem;
+        margin: 25px auto;
+    }
+}
+
+.premium-portfolio .approach-description li,
+.premium-portfolio .brief-description li {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    color: #4A4A4A;
+    font-weight: 400;
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+@media (min-width: 768px) {
+
+    .premium-portfolio .approach-description li,
+    .premium-portfolio .brief-description li {
+        font-size: 1.0625rem;
+        justify-content: flex-start;
+    }
+}
+
+.premium-portfolio .approach-description li::before,
+.premium-portfolio .brief-description li::before {
+    content: "✓";
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
 }
 
 /* Post body fallback content */

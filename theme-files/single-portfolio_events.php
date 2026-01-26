@@ -222,7 +222,7 @@ $cta_button_link = get_field('cta_button_link', $id);
                         <h2 class="approach-title"><?php echo esc_html($approach_title); ?></h2>
                     <?php endif; ?>
                     <?php if ($approach_description) : ?>
-                        <div class="context-description">
+                        <div class="approach-description">
                             <?php echo wp_kses_post($approach_description); ?>
                         </div>
                     <?php endif; ?>
