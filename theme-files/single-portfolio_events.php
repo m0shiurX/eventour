@@ -89,7 +89,7 @@ while (have_posts()) : the_post();
 ?>
 
     <div class="premium-portfolio">
-        <!-- 1️⃣ HERO SECTION -->
+        <!-- HERO SECTION -->
         <header class="section-hero">
             <div class="hero-background">
                 <?php if ($featured_image_url) : ?>
@@ -112,7 +112,7 @@ while (have_posts()) : the_post();
             </div>
         </header>
 
-        <!-- 2️⃣ PROJECT SNAPSHOT -->
+        <!-- PROJECT SNAPSHOT -->
         <?php if ($snapshot_enabled) :
             $snapshot_items = [
                 'Client' => $snapshot_client,
@@ -151,7 +151,7 @@ while (have_posts()) : the_post();
         endif;
         ?>
 
-        <!-- 3️⃣ OPENING STATEMENT -->
+        <!-- OPENING STATEMENT -->
         <?php if ($opening_enabled && $opening_quote) : ?>
             <section class="section-opening">
                 <div class="container opening-container reveal">
@@ -163,7 +163,7 @@ while (have_posts()) : the_post();
             </section>
         <?php endif; ?>
 
-        <!-- 4️⃣ CONTEXT & BRIEF -->
+        <!-- CONTEXT & BRIEF -->
         <?php if ($context_title || $context_description || ($context_image && !empty($context_image['url'])) || $brief_title || $brief_description) : ?>
             <section class="section-context">
                 <div class="container">
@@ -211,14 +211,21 @@ while (have_posts()) : the_post();
             </section>
         <?php endif; ?>
 
-        <!-- Fallback Original Content	 -->
-        <?php if (!$hide_post_content) : ?>
-            <div class="container post-body context-description">
-                <?php echo the_content(); ?>
-            </div>
-        <?php endif; ?>
+        <!-- Fallback Original Content -->
+        <?php
+        if (!$hide_post_content) :
+            $post_content = get_the_content();
+            if (!empty(trim(strip_tags($post_content)))) :
+        ?>
+                <div class="container post-body context-description">
+                    <?php the_content(); ?>
+                </div>
+        <?php
+            endif;
+        endif;
+        ?>
 
-        <!-- 5️⃣ STRATEGIC APPROACH -->
+        <!-- STRATEGIC APPROACH -->
         <?php if ($approach_enabled) : ?>
             <section class="section-approach">
                 <div class="container">
@@ -259,7 +266,7 @@ while (have_posts()) : the_post();
             </section>
         <?php endif; ?>
 
-        <!-- 6️⃣ EXPERIENCE JOURNEY -->
+        <!-- EXPERIENCE JOURNEY -->
         <?php if ($journey_blocks && is_array($journey_blocks)) : ?>
             <section class="section-journey">
                 <div class="container">
@@ -304,7 +311,7 @@ while (have_posts()) : the_post();
             </section>
         <?php endif; ?>
 
-        <!-- 7️⃣ FEATURED QUOTATION -->
+        <!-- FEATURED QUOTATION -->
         <?php if ($quotation_enabled && ($quotation_text || $quotation_image)) : ?>
             <section class="section-quotation">
                 <div class="quotation-background">
@@ -328,7 +335,7 @@ while (have_posts()) : the_post();
             </section>
         <?php endif; ?>
 
-        <!-- 8️⃣ OUTCOMES & IMPACT -->
+        <!-- OUTCOMES & IMPACT -->
         <?php if ($outcomes_enabled && ($outcomes_paragraph || $outcomes_statements)) : ?>
             <section class="section-outcomes">
                 <div class="container outcomes-container">
@@ -365,7 +372,7 @@ while (have_posts()) : the_post();
             </section>
         <?php endif; ?>
 
-        <!-- 9️⃣ WHY IT WORKED -->
+        <!-- WHY IT WORKED -->
         <?php if ($why_worked_reasons && is_array($why_worked_reasons)) : ?>
             <section class="section-why-worked">
                 <div class="container why-worked-container">
@@ -391,7 +398,7 @@ while (have_posts()) : the_post();
             </section>
         <?php endif; ?>
 
-        <!-- 🔟 GALLERY -->
+        <!-- GALLERY -->
         <?php if ($gallery_images):
             $total_images = count($gallery_images);
             $display_limit = 4;
@@ -442,7 +449,7 @@ while (have_posts()) : the_post();
             </section>
         <?php endif; ?>
 
-        <!-- 1️⃣1️⃣ FINAL CTA -->
+        <!-- FINAL CTA -->
         <footer class="section-cta">
             <div class="container reveal">
                 <div class="accent-line accent-line--center cta-accent"></div>

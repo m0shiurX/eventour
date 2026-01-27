@@ -85,6 +85,10 @@ body.premium-portfolio-page {
     display: block;
 }
 
+.premium-portfolio a {
+    color: #926E4F;
+}
+
 /* ========================================
    TYPOGRAPHY
    ======================================== */
@@ -295,6 +299,7 @@ body.premium-portfolio-page {
     color: #FFFFFF;
     letter-spacing: 0.02em;
     line-height: 1.6;
+    margin-bottom: 1rem;
 }
 
 @media (min-width: 768px) {
